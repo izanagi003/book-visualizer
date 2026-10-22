@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Visualizer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="logo">📖 Book Visualizer</a>
+    <span class="topbar-title" id="topbar-title"></span>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- Library: upload + stored books -->
+  <section class="screen" id="screen-library">
+    <div class="center-wrap">
+      <h1 class="brand">Thư viện</h1>
+      <p class="sub" id="library-sub">Tải lên một cuốn sách — hệ thống đọc toàn bộ, dựng lại nhân vật và bối cảnh, rồi kể lại câu chuyện qua những đoạn chat giữa các nhân vật.</p>
+
+      <div class="dropzone upload-only" id="dropzone">
+        <div class="icon">📚</div>
+        <h3>Kéo thả file vào đây</h3>
+        <p>Một file cho cả cuốn sách, hoặc nhiều file — mỗi file là một chương.</p>
+        <div class="btn-row">
+          <button class="btn" id="pick-files">Chọn file</button>
+          <button class="btn ghost" id="pick-folder">Chọn thư mục</button>
+        </div>
+        <div class="formats"><span class="chip">PDF</span><span class="chip">TXT</span><span class="chip">Markdown</span></div>
+        <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.markdown" hidden>
+        <input type="file" id="folder-input" webkitdirectory hidden>
+      </div>
+      <div id="upload-status" class="upload-status" hidden></div>
+
+      <h2 class="section-title">Sách đã phân tích</h2>
+      <div id="book-list" class="book-list"></div>
+    </div>
+  </section>
+
+  <!-- Analysis progress -->
+  <section class="screen" id="screen-analyze">
+    <div class="center-wrap">
+      <h1 class="brand" id="an-heading">Đang đọc câu chuyện…</h1>
+      <p class="sub">Hệ thống cần phân tích toàn bộ sách trước khi câu chuyện bắt đầu.</p>
+      <div class="card">
+        <div class="row-between"><b id="an-title"></b><span class="muted" id="an-percent"></span></div>
+        <div class="progress"><div id="an-bar"></div></div>
+        <ul class="steps" id="an-steps"></ul>
+        <div id="an-error" class="error-box" hidden></div>
+        <div class="card-actions"><button class="btn" id="an-retry" hidden>Thử lại</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story viewer -->
+  <section class="screen" id="screen-viewer">
+    <div class="app">
+      <aside class="side left">
+        <div class="book">
+          <div class="cover" id="v-cover"></div>
+          <div><div class="title" id="v-title"></div><div class="meta" id="v-meta"></div></div>
+        </div>
+        <h4>Người kể chuyện</h4>
+        <div class="char"><div class="avatar narrator-icon">✒</div><div class="info"><div class="n">Người kể chuyện</div><div class="r">Mô tả bối cảnh</div></div></div>
+        <h4>Trong cảnh này</h4>
+        <div id="v-present"></div>
+        <h4>Đã xuất hiện</h4>
+        <div id="v-known"></div>
+        <div id="v-hidden" class="hidden-count"></div>
+      </aside>
+
+      <main class="main">
+        <div class="chat-head">
+          <div class="stack" id="v-stack"></div>
+          <div class="grow">
+            <div class="t" id="v-chapter"></div>
+            <div class="s" id="v-scene"></div>
+          </div>
+        </div>
+        <div class="messages" id="v-messages"><div class="inner" id="v-inner"></div></div>
+        <div class="controls">
+          <div class="row">
+            <button class="icon-btn" id="c-prev" title="Chương trước">⏮</button>
+            <button class="icon-btn primary" id="c-play" title="Phát / Tạm dừng">▶</button>
+            <button class="icon-btn" id="c-skip" title="Hiện hết cảnh này">⏭</button>
+            <select id="c-chapter" class="select" title="Chọn chương"></select>
+            <div class="speed" id="c-speed">
+              <button data-speed="0.75">0.75×</button><button data-speed="1" class="active">1×</button><button data-speed="1.5">1.5×</button><button data-speed="2.5">2.5×</button>
+            </div>
+          </div>
+          <div class="hint" id="c-status">Bạn đang theo dõi câu chuyện — các nhân vật sẽ tự trò chuyện với nhau.</div>
+        </div>
+      </main>
+
+      <aside class="side right">
+        <h4>Bối cảnh hiện tại</h4>
+        <div class="kv" id="v-context"></div>
+        <h4>Manh mối đã biết</h4>
+        <div id="v-clues"><div class="muted small">Chưa có manh mối nào.</div></div>
+        <h4>Dòng thời gian</h4>
+        <ul class="timeline" id="v-timeline"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script>window.BV_STATIC = true;</script>
+  <script src="app.js"></script>
+</body>
+</html>
