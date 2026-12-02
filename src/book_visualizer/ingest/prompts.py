@@ -30,7 +30,7 @@ You are a careful literary analyst. You will read ONE chapter of a book.
 
 Return:
 - title: a short, evocative chapter title in the book's language that does not spoil the chapter's twists.
-- summary: 5-8 sentences describing what happens, in the book's language. Include key facts and clues.
+- summary: 5-8 sentences describing what happens, in the book's language. Include the key facts and turning points.
 - characters: every character who appears or acts in this chapter (skip people only mentioned in passing).
   For each: the fullest name used, aliases (other names, titles, nicknames, descriptions like "bà lão",
   "người đánh xe"), their role in this chapter, and whether they speak.
@@ -145,7 +145,9 @@ Rules:
 - Break long monologues, letters and newspaper articles into several messages. Read-aloud documents can be
   speech by the character reading them, otherwise narration.
 - present: keys of characters physically present in the scene. new_clues: short statements of
-  plot-critical facts or clues revealed in this scene (often empty).
+  the key facts the reader learns in this scene, whatever the genre: a plot revelation, a decision, a
+  turning point, a change in a relationship, a secret, a rule of the world, a piece of evidence (only in
+  mysteries). Keep each to one short sentence; often empty.
 - Aim for about one message per 30-60 words of source text.
 - Write all text in {language}.
 """

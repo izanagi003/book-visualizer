@@ -539,8 +539,8 @@ class StoryPlayer {
 
   renderClues() {
     $("v-clues").replaceChildren(...(this.clues.length
-      ? this.clues.map((c) => h("div", { class: "clue" }, `🔎 ${c}`))
-      : [h("div", { class: "muted small" }, "Chưa có manh mối nào.")]));
+      ? this.clues.map((c) => h("div", { class: "clue" }, `📌 ${c}`))
+      : [h("div", { class: "muted small" }, "Chưa có điều gì đáng chú ý.")]));
   }
 
   renderTimeline() {
